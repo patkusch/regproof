@@ -2,6 +2,10 @@
 
 What changed and when, newest first. This project does not have numbered releases, so the entries are grouped by month.
 
+## 2026-12
+
+- Next.js updated to 16.5.0, and other packages within their current ranges.
+
 ## 2026-11
 
 - Next.js updated to 16.4.6. Lint-tool advisories cleared with a pinned `minimatch`.
