@@ -1,6 +1,7 @@
 {
   "name": "regproof",
   "version": "0.1.0",
+  "description": "Maps, groups and drafts the fixes for a regulatory change. A person approves every batch, and every action is recorded.",
   "author": "patkusch",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/patkusch/regproof.git" },
