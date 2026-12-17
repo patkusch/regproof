@@ -62,3 +62,18 @@ describe("what the store hands out", () => {
     assert.match(getAudit()[0].justification, /^Scanned /);
   });
 });
+
+describe("the approval gate cannot be skipped", () => {
+  beforeEach(() => resetState());
+
+  test("changing a cohort in a scan someone was given does not approve it", () => {
+    const scan = getScan();
+    const target = scan.cohorts.find((c) => !c.requiresEscalation)!;
+    target.status = "approved";
+    target.approvedBy = "nobody";
+    const stored = getScan().cohorts.find((c) => c.id === target.id)!;
+    assert.equal(stored.status, "pending");
+    assert.equal(stored.approvedBy, null);
+    assert.doesNotThrow(() => approveCohort(target.id, "Dana Okafor"));
+  });
+});

@@ -47,7 +47,8 @@ function state(): State {
 }
 
 export function getScan(): ScanResult {
-  return state().scan;
+  // A copy: the only way to change a cohort is approveCohort, which checks and records it.
+  return structuredClone(state().scan);
 }
 
 export function getAudit(): AuditEvent[] {
