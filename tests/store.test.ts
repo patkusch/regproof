@@ -50,3 +50,15 @@ describe("approval gate", () => {
     assert.equal(second.action, "scan.completed");
   });
 });
+
+describe("what the store hands out", () => {
+  beforeEach(() => resetState());
+
+  test("changing an audit event someone was given does not change the log", () => {
+    const [event] = getAudit();
+    event.actor = "someone else";
+    event.justification = "rewritten";
+    assert.equal(getAudit()[0].actor, "agent");
+    assert.match(getAudit()[0].justification, /^Scanned /);
+  });
+});

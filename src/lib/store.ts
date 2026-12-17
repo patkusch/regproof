@@ -52,7 +52,7 @@ export function getScan(): ScanResult {
 
 export function getAudit(): AuditEvent[] {
   // Return a copy — the audit log is append-only and never handed out mutable.
-  return [...state().audit].reverse();
+  return structuredClone(state().audit).reverse();
 }
 
 export class ApprovalError extends Error {}

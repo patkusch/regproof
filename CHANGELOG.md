@@ -4,6 +4,7 @@ What changed and when, newest first. This project does not have numbered release
 
 ## 2026-12
 
+- The audit log was handed out as a new list, but each event in it was the stored one, so code that changed an event changed the record. Every event is now a copy.
 - Next.js updated to 16.5.0, and other packages within their current ranges.
 
 ## 2026-11
