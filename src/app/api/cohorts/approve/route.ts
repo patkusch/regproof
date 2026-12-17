@@ -10,7 +10,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "The request body must be JSON: { cohortId, approver }." }, { status: 400 });
     }
     const { cohortId, approver } = body ?? {};
-    const cohort = approveCohort(String(cohortId), String(approver ?? ""));
+    if (approver !== undefined && approver !== null && typeof approver !== "string") {
+      return NextResponse.json({ ok: false, error: "The approver must be a name, written as text." }, { status: 400 });
+    }
+    const cohort = approveCohort(String(cohortId), approver ?? "");
     return NextResponse.json({ ok: true, cohort });
   } catch (e) {
     if (e instanceof ApprovalError) {

@@ -18,7 +18,7 @@
 <br/>
 
 [![License](https://img.shields.io/badge/License-MIT-1A1A1A?style=for-the-badge)](./LICENSE)
-[![Tests](https://img.shields.io/badge/tests-18-2ea043?style=for-the-badge)](./tests)
+[![Tests](https://img.shields.io/badge/tests-22-2ea043?style=for-the-badge)](./tests)
 [![CI](https://img.shields.io/github/actions/workflow/status/patkusch/regproof/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/patkusch/regproof/actions/workflows/ci.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-16-1A1A1A?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 
@@ -63,7 +63,7 @@ Both refusals leave the record of actions untouched: `/api/audit` still holds on
 
 A domestic group is recorded as `cohort.approved` instead. In this demo, approval only moves a group on to outreach. No real letters go out.
 
-The portfolio is made up (a fixed, repeatable set of 240 contracts), so the figures are illustrative. The rules that produce them are real code, and the 18 tests pin the important ones.
+The portfolio is made up (a fixed, repeatable set of 240 contracts), so the figures are illustrative. The rules that produce them are real code, and the 22 tests pin the important ones.
 
 ---
 

@@ -15,3 +15,14 @@ test("a request body that is not JSON is a 400 that says so", async () => {
   assert.equal(res.status, 400);
   assert.match((await res.json()).error, /must be JSON/);
 });
+
+test("an approver that is not text is refused, not turned into a name", async () => {
+  const target = getScan().cohorts.find((c) => !c.requiresEscalation)!;
+  for (const approver of [{ name: "x" }, ["Dana"], 42, true]) {
+    const res = await post(JSON.stringify({ cohortId: target.id, approver }));
+    assert.equal(res.status, 400, JSON.stringify(approver));
+    assert.match((await res.json()).error, /approver must be a name/);
+  }
+  assert.equal(getScan().cohorts.find((c) => c.id === target.id)!.status, "pending");
+  assert.equal(getAudit().length, 1);
+});
