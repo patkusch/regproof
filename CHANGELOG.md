@@ -4,6 +4,7 @@ What changed and when, newest first. This project does not have numbered release
 
 ## 2026-12
 
+- An approval request whose body was not JSON got a 500 "Unexpected error". It is now a 400 that says the body must be JSON.
 - The scan was handed out as the stored object, so code could mark a cohort approved without going through the approval check or the audit log. It is now handed out as a copy.
 - The audit log was handed out as a new list, but each event in it was the stored one, so code that changed an event changed the record. Every event is now a copy.
 - Next.js updated to 16.5.0, and other packages within their current ranges.

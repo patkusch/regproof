@@ -3,7 +3,13 @@ import { approveCohort, ApprovalError } from "@/lib/store";
 
 export async function POST(req: NextRequest) {
   try {
-    const { cohortId, approver } = await req.json();
+    let body: { cohortId?: unknown; approver?: unknown };
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ ok: false, error: "The request body must be JSON: { cohortId, approver }." }, { status: 400 });
+    }
+    const { cohortId, approver } = body ?? {};
     const cohort = approveCohort(String(cohortId), String(approver ?? ""));
     return NextResponse.json({ ok: true, cohort });
   } catch (e) {
